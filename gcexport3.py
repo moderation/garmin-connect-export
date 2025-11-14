@@ -374,7 +374,8 @@ with Path(CSV_FILENAME).open("a") as CSV_FILE:
         for a in LIST:
             # Display which entry we're working on.
             print("Garmin Connect activity: [" + str(a["activityId"]) + "]", end=" ")
-            print(a["activityName"])
+            if "activityName" in a:
+                print(a["activityName"])
             # print("\t" + a["uploadDate"]["display"] + ",", end=" ")
             if ARGS.format == "gpx":
                 data_filename = (
